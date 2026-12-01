@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "objectives": [
+    {
+      "id": "OBJ-DELIVERY",
+      "title": "Deliver an interoperable sample artifact"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-FORMAT",
+      "objective": "OBJ-DELIVERY",
+      "title": "Versioned artifact interchange"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-FORMAT",
+      "title": "Deliver a format 1 JSON object",
+      "kind": "interface",
+      "status": "approved",
+      "capability": "CAP-FORMAT",
+      "risk": "medium",
+      "dependencies": [],
+      "architecture": [
+        ".sef/engineering/interface.md"
+      ],
+      "implementation": [
+        ".sef/engineering/produce.py"
+      ],
+      "criteria": [
+        {
+          "id": "AC-FORMAT",
+          "statement": "Reading producer stdout as JSON yields an object with format 1.",
+          "cases": [
+            "VC-DELIVERY"
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "VC-DELIVERY",
+      "title": "Read the delivered bytes",
+      "method": "integration",
+      "environment": "Local Python 3.11+ on POSIX",
+      "preconditions": "Producer and independent reader installed",
+      "oracle": "The parsed object equals the agreed contract",
+      "tolerance": "Exact integer and key",
+      "cleanup": "Subprocess exits, no retained resource",
+      "command": [
+        "{python}",
+        ".sef/engineering/check_delivery.py"
+      ],
+      "inputs": [
+        ".sef/engineering/check_delivery.py"
+      ],
+      "timeout": 10,
+      "requiredOutput": "Observed format 1 in delivered JSON"
+    }
+  ]
+}

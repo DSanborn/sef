@@ -1,0 +1,98 @@
+[
+  {
+    "path": "docs/adoption.md",
+    "sources": {
+      "schemas/manifest.json": "0d505e90cae16c44ca5375688462de040a955c7a40f585b5db8f7aee52860865",
+      "sef_core/lifecycle.py": "f03faed1f9b18bf32feb5bd8b6282af32dffc08dd4962b1901fecf5775a68c4c"
+    },
+    "topic": "Adoption and migration"
+  },
+  {
+    "path": "requirements/guide.md",
+    "sources": {
+      "schemas/catalog.json": "0befff69766607234ac13d08a2825d4f38967337051a274fadfc4f314ea50e90",
+      "sef_core/catalog.py": "3e2df851472c1ceb810d2ff8280752ea7e8b1f1a824c0c632f31712533887620"
+    },
+    "topic": "Requirements semantics"
+  },
+  {
+    "path": "integrations/youtrack/guide.md",
+    "sources": {
+      "integrations/youtrack/project-template.json": "952fa9476bbe7faef56871e01311e61fde5e98e31c4b2b5f864e5511171a6004",
+      "sef_core/project_fields.py": "6370d52720641fc374e7cc574a477f9a88a7e27a1c4f145cd020586d692e9e27",
+      "sef_core/tracker.py": "95c030e03bd9751fb86beff3312a37254ace3d7a3be52faa33649dd6879c7fd8"
+    },
+    "topic": "Project management"
+  },
+  {
+    "path": "integrations/workbench/README.md",
+    "sources": {
+      "integrations/workbench/inspect_report.py": "44c19cc077a40c79a944ea053add63fba674e96830eba295d3ebf84fa66736c3"
+    },
+    "topic": "Provider interoperability"
+  },
+  {
+    "path": "docs/profiles-ci.md",
+    "sources": {
+      "profiles/registry.json": "7177cb608caa48f457fd8f3ef06806a607c686e63bc884076ee16a1e4961037a"
+    },
+    "topic": "Profiles and CI"
+  },
+  {
+    "path": "verification/test-design.md",
+    "sources": {
+      "sef_core/evidence.py": "30f2124555e0b6d4dfd1ffc4e4015996fa2d3b963adc629b44d7cde6c6e9c780"
+    },
+    "topic": "Verification"
+  },
+  {
+    "path": "governance/lifecycle.md",
+    "sources": {},
+    "topic": "Lifecycle governance"
+  },
+  {
+    "path": "docs/architecture.md",
+    "sources": {},
+    "topic": "Architecture decisions"
+  },
+  {
+    "path": "docs/assessment.md",
+    "sources": {
+      "quality/rubric.json": "9a64a98eaa128300f67e04d9e9a0bbbae3fbbcdd0abf28c123636a997e14927a"
+    },
+    "topic": "Quality maturity"
+  },
+  {
+    "path": "security/controls.md",
+    "sources": {
+      "security/scan.sh": "701ab051c0678b16a731e17ef0878856e1e969c231923efc4c3d58b10971d831"
+    },
+    "topic": "Security"
+  },
+  {
+    "path": "provenance/assessment.md",
+    "sources": {
+      "provenance/source-assessment.json": "e88917aec6450fe5d7d673108a687cf40f8d9bc676456a2df2e011f349a6dc43"
+    },
+    "topic": "Source provenance"
+  },
+  {
+    "path": "quality/release-assessment.md",
+    "sources": {},
+    "topic": "Foundation release assessment"
+  },
+  {
+    "path": "infrastructure/operations.md",
+    "sources": {
+      "infrastructure/compose.yaml": "076bcdc5020cb1df08abbb6cc003fad1e2b25b93c27953d9e69c3a9c5a13880f"
+    },
+    "topic": "Worker operations"
+  },
+  {
+    "path": "docs/agents.md",
+    "sources": {
+      "sef_core/cycle.py": "3d9e4dee2ac9ce92b83d73e0fbb6cb9241bcd54edd795535acdcbc3dc993ab39"
+    },
+    "topic": "Agent collaboration"
+  }
+]

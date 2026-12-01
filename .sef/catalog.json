@@ -1,0 +1,376 @@
+{
+  "capabilities": [
+    {
+      "id": "CAP-ENGINEERING",
+      "objective": "OBJ-FOUNDATION",
+      "title": "Plan, verify and hand off repeatable engineering changes"
+    }
+  ],
+  "cases": [
+    {
+      "cleanup": "Temporary project directories and child processes released",
+      "command": [
+        "{python}",
+        "-B",
+        "tools/qualify_case.py",
+        "VC-LIFECYCLE"
+      ],
+      "environment": "Local POSIX, Python 3.11+ and Git; disposable project fixtures",
+      "id": "VC-LIFECYCLE",
+      "inputs": [
+        "tests/test_core.py",
+        "tools/qualify_case.py",
+        "verification/obligations.json",
+        "sef_core/cli.py",
+        "sef_core/io.py"
+      ],
+      "method": "system",
+      "oracle": "An occupied project survives adoption; drift and interruption preserve operator changes.",
+      "preconditions": "Unpacked SEF checkout with tests, schemas and templates",
+      "requiredOutput": "Qualified VC-LIFECYCLE",
+      "timeout": 90,
+      "title": "Adopt and migrate without losing project-owned work",
+      "tolerance": "Every named test passes exactly once; zero skips"
+    },
+    {
+      "cleanup": "Temporary project directories and child processes released",
+      "command": [
+        "{python}",
+        "-B",
+        "tools/qualify_case.py",
+        "VC-TRACE"
+      ],
+      "environment": "Local POSIX, Python 3.11+ and Git; disposable project fixtures",
+      "id": "VC-TRACE",
+      "inputs": [
+        "tests/test_core.py",
+        "tools/qualify_case.py",
+        "verification/obligations.json",
+        "sef_core/cli.py",
+        "sef_core/io.py"
+      ],
+      "method": "contract",
+      "oracle": "Forward, reverse and changed-path queries agree, and malformed models fail.",
+      "preconditions": "Unpacked SEF checkout with tests, schemas and templates",
+      "requiredOutput": "Qualified VC-TRACE",
+      "timeout": 90,
+      "title": "Resolve requirements and architecture in both directions",
+      "tolerance": "Every named test passes exactly once; zero skips"
+    },
+    {
+      "cleanup": "Temporary project directories and child processes released",
+      "command": [
+        "{python}",
+        "-B",
+        "tools/qualify_case.py",
+        "VC-EVIDENCE"
+      ],
+      "environment": "Local POSIX, Python 3.11+ and Git; disposable project fixtures",
+      "id": "VC-EVIDENCE",
+      "inputs": [
+        "tests/test_core.py",
+        "tools/qualify_case.py",
+        "verification/obligations.json",
+        "sef_core/cli.py",
+        "sef_core/io.py"
+      ],
+      "method": "regression",
+      "oracle": "Skipped observation, changed inputs, corrupt logs, bounded failure and recovery are distinguishable.",
+      "preconditions": "Unpacked SEF checkout with tests, schemas and templates",
+      "requiredOutput": "Qualified VC-EVIDENCE",
+      "timeout": 90,
+      "title": "Credit current, independently observed criteria",
+      "tolerance": "Every named test passes exactly once; zero skips"
+    },
+    {
+      "cleanup": "Temporary project directories and child processes released",
+      "command": [
+        "{python}",
+        "-B",
+        "tools/qualify_case.py",
+        "VC-CYCLE"
+      ],
+      "environment": "Local POSIX, Python 3.11+ and Git; disposable project fixtures",
+      "id": "VC-CYCLE",
+      "inputs": [
+        "tests/test_core.py",
+        "tools/qualify_case.py",
+        "verification/obligations.json",
+        "sef_core/cli.py",
+        "sef_core/io.py"
+      ],
+      "method": "integration",
+      "oracle": "A second worktree encounters one owner; handoff and return preserve candidate evidence.",
+      "preconditions": "Unpacked SEF checkout with tests, schemas and templates",
+      "requiredOutput": "Qualified VC-CYCLE",
+      "timeout": 90,
+      "title": "Prevent conflicting worktree claims and preserve handoffs",
+      "tolerance": "Every named test passes exactly once; zero skips"
+    },
+    {
+      "cleanup": "Temporary project directories and child processes released",
+      "command": [
+        "{python}",
+        "-B",
+        "tools/qualify_case.py",
+        "VC-TRACKER"
+      ],
+      "environment": "Local POSIX, Python 3.11+ and Git; disposable project fixtures",
+      "id": "VC-TRACKER",
+      "inputs": [
+        "tests/test_tracker.py",
+        "tests/test_core.py",
+        "tools/qualify_case.py",
+        "verification/obligations.json",
+        "sef_core/cli.py",
+        "sef_core/io.py"
+      ],
+      "method": "contract",
+      "oracle": "Repeated previews converge, lost responses recover or block safely, and approved edges read back.",
+      "preconditions": "Unpacked SEF checkout with tests, schemas and templates",
+      "requiredOutput": "Qualified VC-TRACKER",
+      "timeout": 90,
+      "title": "Reconcile scoped issues without duplicate work or lost human edits",
+      "tolerance": "Every named test passes exactly once; zero skips"
+    },
+    {
+      "cleanup": "Temporary project directories and child processes released",
+      "command": [
+        "{python}",
+        "-B",
+        "tools/qualify_case.py",
+        "VC-RELEASE"
+      ],
+      "environment": "Local POSIX, Python 3.11+ and Git; disposable project fixtures",
+      "id": "VC-RELEASE",
+      "inputs": [
+        "tests/test_assets.py",
+        "tools/qualify_case.py",
+        "verification/obligations.json",
+        "sef_core/cli.py",
+        "sef_core/io.py"
+      ],
+      "method": "regression",
+      "oracle": "Committed contents reproduce, excluded paths block packaging, and license and document policies detect known failures.",
+      "preconditions": "Unpacked SEF checkout with tests, schemas and templates",
+      "requiredOutput": "Qualified VC-RELEASE",
+      "timeout": 90,
+      "title": "Package and govern a reproducible portable release",
+      "tolerance": "Every named test passes exactly once; zero skips"
+    },
+    {
+      "cleanup": "Temporary project directories and child processes released",
+      "command": [
+        "{python}",
+        "-B",
+        "tools/qualify_case.py",
+        "VC-ADAPTERS"
+      ],
+      "environment": "Local POSIX, Python 3.11+ and Git; disposable project fixtures",
+      "id": "VC-ADAPTERS",
+      "inputs": [
+        "tests/test_assets.py",
+        "tools/qualify_case.py",
+        "verification/obligations.json",
+        "sef_core/cli.py",
+        "sef_core/io.py"
+      ],
+      "method": "contract",
+      "oracle": "A failed or incompletely cleaned Workbench run cannot pass strict mode and an S3 readback must match the expected digest. A canary change binds the digest and observed deployment identity.",
+      "preconditions": "Unpacked SEF checkout with tests, schemas and templates",
+      "requiredOutput": "Qualified VC-ADAPTERS",
+      "timeout": 90,
+      "title": "Keep external evidence and object readback attributable",
+      "tolerance": "Every named test passes exactly once; zero skips"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "OBJ-FOUNDATION",
+      "title": "Transfer an independently verifiable engineering baseline"
+    }
+  ],
+  "requirements": [
+    {
+      "architecture": [
+        "docs/adoption.md"
+      ],
+      "capability": "CAP-ENGINEERING",
+      "criteria": [
+        {
+          "cases": [
+            "VC-LIFECYCLE"
+          ],
+          "id": "AC-LIFECYCLE",
+          "statement": "An occupied project survives adoption; drift and interruption preserve operator changes."
+        }
+      ],
+      "dependencies": [],
+      "id": "REQ-LIFECYCLE",
+      "implementation": [
+        "sef_core/lifecycle.py",
+        "schemas/manifest.json",
+        "sef_core/cli.py"
+      ],
+      "kind": "functional",
+      "risk": "high",
+      "status": "approved",
+      "title": "Adopt and migrate without losing project-owned work"
+    },
+    {
+      "architecture": [
+        "requirements/guide.md"
+      ],
+      "capability": "CAP-ENGINEERING",
+      "criteria": [
+        {
+          "cases": [
+            "VC-TRACE"
+          ],
+          "id": "AC-TRACE",
+          "statement": "Forward, reverse and changed-path queries agree, and malformed models fail."
+        }
+      ],
+      "dependencies": [],
+      "id": "REQ-TRACE",
+      "implementation": [
+        "sef_core/catalog.py",
+        "sef_core/io.py",
+        "schemas/catalog.json"
+      ],
+      "kind": "functional",
+      "risk": "high",
+      "status": "approved",
+      "title": "Resolve requirements and architecture in both directions"
+    },
+    {
+      "architecture": [
+        "verification/test-design.md"
+      ],
+      "capability": "CAP-ENGINEERING",
+      "criteria": [
+        {
+          "cases": [
+            "VC-EVIDENCE"
+          ],
+          "id": "AC-EVIDENCE",
+          "statement": "Skipped observation, changed inputs, corrupt logs, bounded failure and recovery are distinguishable."
+        }
+      ],
+      "dependencies": [],
+      "id": "REQ-EVIDENCE",
+      "implementation": [
+        "sef_core/evidence.py",
+        "sef_core/quality.py"
+      ],
+      "kind": "nonfunctional",
+      "risk": "high",
+      "status": "approved",
+      "title": "Credit current, independently observed criteria"
+    },
+    {
+      "architecture": [
+        "docs/agents.md"
+      ],
+      "capability": "CAP-ENGINEERING",
+      "criteria": [
+        {
+          "cases": [
+            "VC-CYCLE"
+          ],
+          "id": "AC-CYCLE",
+          "statement": "A second worktree encounters one owner; handoff and return preserve candidate evidence."
+        }
+      ],
+      "dependencies": [],
+      "id": "REQ-CYCLE",
+      "implementation": [
+        "sef_core/cycle.py"
+      ],
+      "kind": "functional",
+      "risk": "high",
+      "status": "approved",
+      "title": "Prevent conflicting worktree claims and preserve handoffs"
+    },
+    {
+      "architecture": [
+        "integrations/youtrack/guide.md"
+      ],
+      "capability": "CAP-ENGINEERING",
+      "criteria": [
+        {
+          "cases": [
+            "VC-TRACKER"
+          ],
+          "id": "AC-TRACKER",
+          "statement": "Repeated previews converge, lost responses recover or block safely, and approved edges read back."
+        }
+      ],
+      "dependencies": [],
+      "id": "REQ-TRACKER",
+      "implementation": [
+        "sef_core/tracker.py",
+        "sef_core/admin.py",
+        "sef_core/relations.py",
+        "sef_core/project_fields.py"
+      ],
+      "kind": "functional",
+      "risk": "high",
+      "status": "approved",
+      "title": "Reconcile scoped issues without duplicate work or lost human edits"
+    },
+    {
+      "architecture": [
+        "security/controls.md"
+      ],
+      "capability": "CAP-ENGINEERING",
+      "criteria": [
+        {
+          "cases": [
+            "VC-RELEASE"
+          ],
+          "id": "AC-RELEASE",
+          "statement": "Committed contents reproduce, excluded paths block packaging, and license and document policies detect known failures."
+        }
+      ],
+      "dependencies": [],
+      "id": "REQ-RELEASE",
+      "implementation": [
+        "tools/package.py",
+        "tools/check_docs.py",
+        "security/check_licenses.py"
+      ],
+      "kind": "functional",
+      "risk": "high",
+      "status": "approved",
+      "title": "Package and govern a reproducible portable release"
+    },
+    {
+      "architecture": [
+        "infrastructure/operations.md"
+      ],
+      "capability": "CAP-ENGINEERING",
+      "criteria": [
+        {
+          "cases": [
+            "VC-ADAPTERS"
+          ],
+          "id": "AC-ADAPTERS",
+          "statement": "A failed or incompletely cleaned Workbench run cannot pass strict mode and an S3 readback must match the expected digest. A canary change binds the digest and observed deployment identity."
+        }
+      ],
+      "dependencies": [],
+      "id": "REQ-ADAPTERS",
+      "implementation": [
+        "integrations/workbench/inspect_report.py",
+        "infrastructure/object_store.py",
+        "infrastructure/promotion.py"
+      ],
+      "kind": "functional",
+      "risk": "high",
+      "status": "approved",
+      "title": "Keep external evidence and object readback attributable"
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,0 +1,54 @@
+{
+  "architecture": {
+    "criterion": "Public interface and dependency direction survive a compatibility test.",
+    "method": "contract"
+  },
+  "features": {
+    "criterion": "An independently observed user outcome matches a criterion.",
+    "method": "system"
+  },
+  "ux": {
+    "criterion": "An objective-only first-use journey reaches the specified outcome and recovers from failure.",
+    "method": "end-to-end"
+  },
+  "test-quality": {
+    "criterion": "A challenged oracle detects a known-bad input and recovers.",
+    "method": "regression"
+  },
+  "verification-gaps": {
+    "criterion": "Every approved criterion has fresh case evidence.",
+    "method": "coverage"
+  },
+  "technical-debt": {
+    "criterion": "A migration rehearsal preserves compatibility and has a measured rollback.",
+    "method": "regression"
+  },
+  "production-readiness": {
+    "criterion": "A release rehearsal measures health, rollback and state preservation.",
+    "method": "system"
+  },
+  "security": {
+    "criterion": "An unauthorized operation is denied and the authorized path succeeds.",
+    "method": "contract"
+  },
+  "performance": {
+    "criterion": "Throughput and tail latency satisfy a declared load, sample size and tolerance.",
+    "method": "performance"
+  },
+  "scalability": {
+    "criterion": "The named workload meets its target at two declared resource levels.",
+    "method": "performance"
+  },
+  "documentation": {
+    "criterion": "A fresh operator can complete the documented task against this revision.",
+    "method": "end-to-end"
+  },
+  "requirements": {
+    "criterion": "Each approved criterion resolves to implementation and a fresh named case.",
+    "method": "coverage"
+  },
+  "reliability": {
+    "criterion": "The service recovers from interruption within its declared recovery budget.",
+    "method": "reliability"
+  }
+}

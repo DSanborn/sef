@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "sefVersion": {
+      "type": "string",
+      "enum": [
+        "0.9.0",
+        "1.0.0"
+      ]
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "verification",
+          "tracker",
+          "assessments"
+        ]
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "properties": {
+        "youtrack": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "mock",
+                "rest"
+              ]
+            },
+            "project": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,19}$"
+            },
+            "endpoint": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tokenEnv": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]+$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "project"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "properties": {
+          "control": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expires": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "control",
+          "owner",
+          "rationale",
+          "expires"
+        ]
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "schemaMajor": {
+          "type": "integer",
+          "const": 1
+        },
+        "minimumPython": {
+          "type": "string",
+          "const": "3.11"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schemaMajor",
+        "minimumPython"
+      ]
+    },
+    "managed": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sefVersion",
+    "project",
+    "profiles",
+    "capabilities",
+    "integrations",
+    "overrides",
+    "exceptions",
+    "compatibility",
+    "managed"
+  ]
+}

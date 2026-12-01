@@ -1,0 +1,4 @@
+# Merge into the selected Codex configuration after reviewing the endpoint.
+[mcp_servers.youtrack]
+url = "https://tracker.example.invalid/mcp"
+bearer_token_env_var = "SEF_YOUTRACK_TOKEN"

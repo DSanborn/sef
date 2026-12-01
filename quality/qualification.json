@@ -1,0 +1,96 @@
+{
+  "approvedCriteria": 7,
+  "asOf": "2026-12-01T00:33:40.767714+00:00",
+  "cases": {
+    "VC-ADAPTERS": {
+      "candidateScope": "working-files",
+      "durationSeconds": 0.4258,
+      "fingerprint": "e45c7faa9c41d1aea10c7a7e607b6cd583c812415ca951ef5527fd15c249870c",
+      "finished": "2026-12-01T00:33:19.170269+00:00",
+      "log": "40f06500172cbe36a5530018248d32fa3f01259a2599126eafd1773ed0ccdb94",
+      "outcome": "passed",
+      "started": "2026-12-01T00:33:18.744434+00:00"
+    },
+    "VC-CYCLE": {
+      "candidateScope": "working-files",
+      "durationSeconds": 1.0051,
+      "fingerprint": "0a6cb33dc53e046c120408ccac59a306420405ebeae678ac4da949495086eed3",
+      "finished": "2026-12-01T00:33:15.964692+00:00",
+      "log": "46c3ce0c5486befc2a71d7128522392b116c8ade6e18cc6d451713e869d112cc",
+      "outcome": "passed",
+      "started": "2026-12-01T00:33:14.959617+00:00"
+    },
+    "VC-EVIDENCE": {
+      "candidateScope": "working-files",
+      "durationSeconds": 2.4612,
+      "fingerprint": "65c183ead96d1d3ec100e8103ea8c85dd832188ab2b398a6a33b5e68597a42b3",
+      "finished": "2026-12-01T00:33:14.952612+00:00",
+      "log": "3b1d817af2097152f993f0b7ed33af4c20606a5bce234a5414cd94bc8b4a2a34",
+      "outcome": "passed",
+      "started": "2026-12-01T00:33:12.491423+00:00"
+    },
+    "VC-LIFECYCLE": {
+      "candidateScope": "working-files",
+      "durationSeconds": 1.6716,
+      "fingerprint": "d43b1d4a568833ac824083f135561a9eee57573c78597a1f7070042596c0405c",
+      "finished": "2026-12-01T00:33:11.661059+00:00",
+      "log": "0543ffe2308f3bc404fe62fb675fbbba20e35e39877af583e9a3070072559cf3",
+      "outcome": "passed",
+      "started": "2026-12-01T00:33:09.989472+00:00"
+    },
+    "VC-RELEASE": {
+      "candidateScope": "working-files",
+      "durationSeconds": 0.1231,
+      "fingerprint": "c1dda5aeb19e22dc2269f7f02cb80cb1be6c653da243df424276c2c5e8eca497",
+      "finished": "2026-12-01T00:33:18.739350+00:00",
+      "log": "a91b5e7964c21823041fba3abdbb21933b5c2897d5d0f65e23bc28bcd8910727",
+      "outcome": "passed",
+      "started": "2026-12-01T00:33:18.616296+00:00"
+    },
+    "VC-TRACE": {
+      "candidateScope": "working-files",
+      "durationSeconds": 0.8179,
+      "fingerprint": "cb7e03c366aa90d5e1ed0056cc25964b1c5a90e0455c57ea65fd6b92793c2d18",
+      "finished": "2026-12-01T00:33:12.485778+00:00",
+      "log": "838a214df5e714d4b9a92313a55277a6ad9bdd0e912ce5a64465ed19a5a9ac0b",
+      "outcome": "passed",
+      "started": "2026-12-01T00:33:11.667856+00:00"
+    },
+    "VC-TRACKER": {
+      "candidateScope": "working-files",
+      "durationSeconds": 2.6402,
+      "fingerprint": "2f518ac26dc4a2921ee49349457c33224227f886cb1c9e423df23a08a87c522a",
+      "finished": "2026-12-01T00:33:18.611274+00:00",
+      "log": "b3c695f1201a5a5c2ebe7f65cea649a18d95d37fbbc4f7fa194c35f96890b792",
+      "outcome": "passed",
+      "started": "2026-12-01T00:33:15.971045+00:00"
+    }
+  },
+  "controls": {
+    "auditMeasuredDimensions": 3,
+    "compose": "Merged CPU and GPU configuration parsed; no container launched",
+    "gates": [
+      "general.catalog passed",
+      "general.evidence passed",
+      "general.baseline passed",
+      "general.secrets passed"
+    ],
+    "lint": "Ruff 0.17.6 static and format checks passed",
+    "schema": "Draft202012Validator validated both schemas, self records and starter catalog",
+    "serviceBoundary": "Synthetic tracker and S3, exported report fixture; no live service contacted",
+    "skills": "Both skill folders passed quick_validate",
+    "sourceProvenance": "97 source Git objects matched expected SHA-256"
+  },
+  "environment": {
+    "arch": "x86_64",
+    "os": "Linux",
+    "python": "3.14.4"
+  },
+  "release": "1.0.0",
+  "scope": "Precommit local qualification. The case input fingerprints identify the tested files. Re-run bin/sef verify --run on a committed checkout for candidate-specific receipts.",
+  "testDiscovery": {
+    "passed": 26,
+    "skipped": 0
+  },
+  "verifiedCriteria": 7
+}

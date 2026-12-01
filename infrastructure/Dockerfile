@@ -1,0 +1,8 @@
+ARG PYTHON_IMAGE
+FROM ${PYTHON_IMAGE}
+WORKDIR /opt/sef
+COPY . .
+ENV PYTHONDONTWRITEBYTECODE=1 PATH=/opt/sef/bin:$PATH
+USER 65532:65532
+ENTRYPOINT ["python3", "/opt/sef/bin/sef"]
+CMD ["--help"]

@@ -1,0 +1,11 @@
+stages: [verify]
+verify:
+  stage: verify
+  image: $SEF_CI_IMAGE
+  timeout: 10m
+  interruptible: true
+  script:
+    - python3 -B -m unittest discover -s tests -v
+    - python3 tools/check_docs.py
+    - python3 tools/release_check.py
+    - python3 -B examples/demo.py

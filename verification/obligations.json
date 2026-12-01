@@ -1,0 +1,42 @@
+{
+  "VC-ADAPTERS": [
+    "test_assets.Assets.test_workbench_contract",
+    "test_assets.Assets.test_s3_round_trip_contract",
+    "test_assets.Assets.test_promotion_preconditions"
+  ],
+  "VC-CYCLE": [
+    "test_core.Ownership.test_cycle_across_worktrees"
+  ],
+  "VC-EVIDENCE": [
+    "test_core.Evidence.test_pass_fail_recover_stale_tamper",
+    "test_core.Evidence.test_skip_and_manual_cannot_pass",
+    "test_core.Evidence.test_dirty_candidate_unattributed",
+    "test_core.Evidence.test_runner_bounds"
+  ],
+  "VC-LIFECYCLE": [
+    "test_core.Lifecycle.test_new_and_existing",
+    "test_core.Lifecycle.test_drift_upgrade_and_rollback",
+    "test_core.Lifecycle.test_interrupted_migration",
+    "test_core.Lifecycle.test_manifest_contract_and_endpoint",
+    "test_core.Lifecycle.test_symlink_boundary"
+  ],
+  "VC-RELEASE": [
+    "test_assets.Assets.test_license_inventory",
+    "test_assets.Assets.test_secret_detection",
+    "test_assets.Assets.test_package_reproducibility_and_exclusions",
+    "test_assets.Assets.test_docs_freshness_and_conflicts"
+  ],
+  "VC-TRACE": [
+    "test_core.Trace.test_forward_reverse_and_impact",
+    "test_core.Trace.test_duplicates_cycles_missing_paths",
+    "test_core.Trace.test_schema_and_duplicate_keys"
+  ],
+  "VC-TRACKER": [
+    "test_tracker.Tracker.test_preview_idempotence_and_human_notes",
+    "test_tracker.Tracker.test_ambiguous_create_recovery",
+    "test_tracker.Tracker.test_unconfirmed_missing_post_blocks_retry",
+    "test_tracker.Tracker.test_bootstrap_layers_and_target_binding",
+    "test_tracker.Tracker.test_hierarchy_readback",
+    "test_tracker.Tracker.test_rest_contract_without_network"
+  ]
+}

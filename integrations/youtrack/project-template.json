@@ -1,0 +1,36 @@
+{
+  "name": "Example Engineering",
+  "key": "DEMO",
+  "leaderId": "1-1",
+  "board": "Example engineering board",
+  "sprint": "Iteration 1",
+  "fields": [
+    "SEF requirement",
+    "SEF verification"
+  ],
+  "types": [
+    "Epic",
+    "Feature",
+    "Story",
+    "Task",
+    "Defect",
+    "Risk",
+    "Technical Debt"
+  ],
+  "workflow": [
+    "Proposed",
+    "Ready",
+    "In Progress",
+    "Blocked",
+    "Ready for Review",
+    "Done"
+  ],
+  "versions": ["1.0"],
+  "releaseField": "Fix versions",
+  "views": {
+    "Review queue": "State: {Ready for Review}",
+    "Release scope": "has: {Fix versions}",
+    "Risks": "Type: Risk",
+    "Unestimated backlog": "State: Proposed"
+  }
+}

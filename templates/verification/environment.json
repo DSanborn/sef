@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "identity": "local-cpu-fixture",
+  "ownership": "run-owned",
+  "desired": {
+    "runtime": "python>=3.11",
+    "network": "offline",
+    "cpuLimit": 2,
+    "memoryMiB": 768
+  },
+  "observed": {
+    "os": null,
+    "architecture": null,
+    "python": null,
+    "imageDigest": null,
+    "hardwareInventory": null
+  },
+  "clock": "monotonic for durations; UTC for correlation",
+  "cleanup": "Stop only the recorded child process group",
+  "retention": "Retain redacted receipts and logs through the release window"
+}

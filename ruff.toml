@@ -1,0 +1,9 @@
+target-version = "py311"
+line-length = 100
+include = ["*.py", "bin/sef"]
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "EXE"]
+[lint.per-file-ignores]
+"bin/sef" = ["E402"]
+"tools/release_check.py" = ["E402"]
+"tools/package.py" = ["E402"]

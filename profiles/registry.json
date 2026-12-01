@@ -1,0 +1,286 @@
+{
+  "general": {
+    "standard": "Review stable criteria, positive and negative observations, and exact candidate identity.",
+    "checks": {
+      "catalog": [
+        "@catalog"
+      ],
+      "evidence": [
+        "@evidence"
+      ],
+      "baseline": [
+        "@baseline"
+      ],
+      "secrets": [
+        "@secrets"
+      ]
+    },
+    "security": "Inspect the release file set and scope retained logs.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "python": {
+    "standard": "Use PEP 8, typed public interfaces and a locked interpreter/dependency set.",
+    "checks": {
+      "format": [
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "lint": [
+        "ruff",
+        "check",
+        "."
+      ],
+      "test": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "dependencies": [
+        "pip-audit"
+      ]
+    },
+    "security": "Resolve advisory findings against the shipped environment.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "rust": {
+    "standard": "Use rustfmt, explicit error types and a committed Cargo.lock for executables.",
+    "checks": {
+      "format": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "lint": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "test": [
+        "cargo",
+        "test",
+        "--locked"
+      ],
+      "dependencies": [
+        "cargo",
+        "audit"
+      ]
+    },
+    "security": "Review unsafe blocks and transitive crates.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "java": {
+    "standard": "Use a pinned wrapper, release target and reproducible artifact configuration.",
+    "checks": {
+      "verify": [
+        "./mvnw",
+        "--batch-mode",
+        "verify"
+      ],
+      "dependencies": [
+        "./mvnw",
+        "--batch-mode",
+        "dependency:tree"
+      ]
+    },
+    "security": "Bind formatting, static analysis, tests and advisory checking in the verify lifecycle.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "cpp": {
+    "standard": "Document ownership, ABI, compiler and sanitizer build presets; apply clang-format to changed sources.",
+    "checks": {
+      "configure": [
+        "cmake",
+        "--preset",
+        "ci"
+      ],
+      "build": [
+        "cmake",
+        "--build",
+        "--preset",
+        "ci"
+      ],
+      "test": [
+        "ctest",
+        "--preset",
+        "ci",
+        "--no-tests=error"
+      ]
+    },
+    "security": "Enable sanitizers for the test build and review compiler warnings.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "javascript": {
+    "standard": "Lock the package manager and expose reproducible format, lint, type and test scripts.",
+    "checks": {
+      "format": [
+        "npm",
+        "run",
+        "format:check"
+      ],
+      "lint": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "types": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "test": [
+        "npm",
+        "test"
+      ],
+      "dependencies": [
+        "npm",
+        "audit",
+        "--audit-level=high"
+      ]
+    },
+    "security": "Use scoped CI credentials and inventory production packages.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "web": {
+    "standard": "Exercise defined user journeys with keyboard, narrow viewport and accessible names.",
+    "checks": {
+      "journey": [
+        "npm",
+        "run",
+        "test:e2e"
+      ],
+      "accessibility": [
+        "npm",
+        "run",
+        "test:a11y"
+      ]
+    },
+    "security": "Cover session authorization and isolation in the project suite.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "desktop": {
+    "standard": "Check install, cold start, accessibility and survival of saved user state on upgrade.",
+    "checks": {
+      "package": [
+        "cmake",
+        "--build",
+        "--preset",
+        "package"
+      ],
+      "journey": [
+        "ctest",
+        "--preset",
+        "desktop",
+        "--no-tests=error"
+      ]
+    },
+    "security": "Verify installer signer and permissions on each supported OS.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "android": {
+    "standard": "Pin the SDK, use the Gradle wrapper, distinguish unit tests and disposable guest trials.",
+    "checks": {
+      "lint": [
+        "./gradlew",
+        "lint"
+      ],
+      "test": [
+        "./gradlew",
+        "test"
+      ],
+      "device": [
+        "./gradlew",
+        "connectedCheck"
+      ]
+    },
+    "security": "Inspect shipped release payload and signer separately from instrumented builds.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "unreal": {
+    "standard": "Pin engine revision and platform SDK; run automation on a licensed build worker.",
+    "checks": {
+      "build": [
+        "./ci/unreal-build"
+      ],
+      "automation": [
+        "./ci/unreal-automation"
+      ]
+    },
+    "security": "Project-owned wrappers select licensed target and emit automation report.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "ml-ai": {
+    "standard": "Pin evaluation corpus, preprocessing, seed, runtime, device class and metric tolerances.",
+    "checks": {
+      "quality": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/evaluation"
+      ],
+      "repeatability": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/reproducibility"
+      ]
+    },
+    "security": "Review dataset provenance, access and model artifact hashes.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "distributed": {
+    "standard": "Specify timeouts, retries, idempotency and deployment skew.",
+    "checks": {
+      "integration": [
+        "./ci/test-integration"
+      ],
+      "recovery": [
+        "./ci/test-recovery"
+      ],
+      "load": [
+        "./ci/test-load"
+      ]
+    },
+    "security": "Exercise partial failure and cross-tenant isolation on disposable services.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "container": {
+    "standard": "Pin base digests and run as an unprivileged user.",
+    "checks": {
+      "config": [
+        "docker",
+        "compose",
+        "config",
+        "--quiet"
+      ],
+      "scan": [
+        "./ci/scan-release-image"
+      ]
+    },
+    "security": "Scan the actual release image digest and retain database age.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  },
+  "sdk": {
+    "standard": "Version the public API, retain prior client fixtures and qualify production isolation.",
+    "checks": {
+      "compatibility": [
+        "./ci/test-compatibility"
+      ],
+      "consumer": [
+        "./ci/test-installed-sdk"
+      ]
+    },
+    "security": "Inspect release payload and exercise consumers of previous versions.",
+    "gate": "Each adopted check must exit zero. Report unavailable tools and prerequisites."
+  }
+}

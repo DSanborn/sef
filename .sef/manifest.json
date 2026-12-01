@@ -1,0 +1,28 @@
+{
+  "capabilities": [
+    "verification",
+    "assessments",
+    "tracker"
+  ],
+  "compatibility": {
+    "minimumPython": "3.11",
+    "schemaMajor": 1
+  },
+  "exceptions": [],
+  "integrations": {
+    "youtrack": {
+      "mode": "mock",
+      "project": "DEMO"
+    }
+  },
+  "managed": {
+    "policy.md": "6148aec060e112d10d924a34889fc5e62e2a27546d2a7fc10be46d9d83492b25"
+  },
+  "overrides": {},
+  "profiles": [
+    "general"
+  ],
+  "project": "SEF",
+  "schemaVersion": 1,
+  "sefVersion": "1.0.0"
+}

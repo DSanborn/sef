@@ -1,0 +1,20 @@
+services:
+  verify:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:?set the reviewed Python image digest}
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 768m
+    cpus: 2
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=128m
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    entrypoint: ["python3", "-B", "-m", "unittest"]
+    command: ["discover", "-s", "tests", "-v"]

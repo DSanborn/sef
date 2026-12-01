@@ -1,0 +1,15 @@
+[
+  {
+    "id": "RISK-RETENTION",
+    "requirement": "REQ-FORMAT",
+    "event": "Release evidence expires before a field investigation",
+    "likelihood": 2,
+    "impact": 4,
+    "scale": "1–5",
+    "control": "Retain digest-addressed results under the release policy",
+    "owner": "release lead",
+    "trigger": "Oldest required receipt missing",
+    "nextReview": "Set at release planning",
+    "residual": "Restore trial required"
+  }
+]

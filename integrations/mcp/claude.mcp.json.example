@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "youtrack": {
+      "type": "http",
+      "url": "${SEF_YOUTRACK_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${SEF_YOUTRACK_TOKEN}"
+      }
+    }
+  }
+}
