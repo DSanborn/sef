@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from sef_core import VERSION
 from sef_core.evidence import execute
 from sef_core.io import HOME, digest, read, save
 from sef_core.lifecycle import BASE, baseline
@@ -94,10 +95,20 @@ class Lifecycle(Project):
         self.cli("doctor", code=1)
         self.cli("rollback", code=2)
         self.assertEqual(path.read_text(), "local policy")
-        path.write_bytes(baseline("1.0.0"))
+        path.write_bytes(baseline(VERSION))
         self.cli("rollback")
         self.assertEqual(self.data("manifest"), old)
         self.assertEqual(path.read_bytes(), baseline("0.9.0"))
+
+    def test_existing_release_upgrade(self):
+        previous = self.data("manifest")
+        previous.update(sefVersion="1.0.0", managed={BASE: digest(baseline("1.0.0"))})
+        self.update(previous, "manifest")
+        (self.root / ".sef" / BASE).write_bytes(baseline("1.0.0"))
+        self.assertEqual(self.cli("upgrade", "--dry-run")["from"], "1.0.0")
+        self.assertEqual(self.cli("upgrade")["to"], VERSION)
+        self.assertEqual(self.cli("rollback")["to"], "1.0.0")
+        self.assertEqual(self.data("manifest"), previous)
 
     def test_interrupted_migration(self):
         old = self.legacy()

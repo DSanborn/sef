@@ -1,4 +1,4 @@
-# YouTrack at an existing installation
+# Optional YouTrack integration
 
 The default project is a file-backed mock. `sef sync` previews requirement issues and complete projected text; `sef sync --apply PLAN_SHA256` confirms a matching preview. The mock exercises creates, changed verification state, human edits, duplicates and interrupted acknowledgements. Re-run the preview to confirm `keep` for unchanged rows. Retired or removed requirements are reported for review; a remote issue stays recoverable.
 
@@ -20,6 +20,6 @@ On creation the description contains a source marker and content digest. Subsequ
 
 ## MCP and administrative boundaries
 
-Use the official YouTrack streamable HTTP server at the installation's `/mcp` endpoint for ordinary issue operations. JetBrains documents built-in MCP tools from 2025.3. Inspect the actual server version, scopes and discovered tool names. Merge the reviewed [Codex configuration](../mcp/codex.toml.example) or [Claude Code configuration](../mcp/claude.mcp.json.example) into the chosen client, substituting the actual endpoint. The examples reference environment variables. OAuth is an alternative when supported by both installations. Creating the local foundation did not require logging into a tracker or deploying services.
+Use the official YouTrack streamable HTTP server at the installation's `/mcp` endpoint for ordinary issue operations. JetBrains documents built-in MCP tools from 2025.3. Inspect the actual server version, scopes and discovered tool names. Merge the reviewed [Codex configuration](../mcp/codex.toml.example) or [Claude Code configuration](../mcp/claude.mcp.json.example) into the chosen client, substituting the actual endpoint. The examples reference environment variables. OAuth is an alternative when supported by both installations. Use mock mode to try the workflow offline.
 
 [JetBrains MCP tools](https://www.jetbrains.com/help/youtrack/devportal/ai-tools.html) · [Custom fields](https://www.jetbrains.com/help/youtrack/devportal/api-concept-custom-fields.html) · [Issue creation](https://www.jetbrains.com/help/youtrack/devportal/api-howto-create-issue-with-fields.html) · [Hierarchy links](https://www.jetbrains.com/help/youtrack/devportal/api-howto-link-issues.html) · [Sprint REST resources](https://www.jetbrains.com/help/youtrack/devportal/resource-api-agiles-agileID-sprints.html)

@@ -9,7 +9,7 @@ from . import VERSION
 from .io import HOME, Problem, contract, digest, file_digest, lock, read, safe, save, write
 
 BASE = "policy.md"
-VERSIONS = ("0.9.0", VERSION)
+VERSIONS = ("0.9.0", "1.0.0", VERSION)
 
 
 def baseline(version):

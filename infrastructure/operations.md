@@ -1,6 +1,6 @@
 # Worker provisioning, delivery and recovery
 
-Use the existing GitLab, YouTrack, registry and object store. The [Compose worker](compose.yaml) and [Terraform job](terraform/main.tf) describe disposable verification workers. Neither defines a tracker or Git host.
+The local CLI runs offline. For hosted jobs, configure the Git host, tracker, registry and object store your team uses. The [Compose worker](compose.yaml) and [Terraform job](terraform/main.tf) describe disposable verification workers. Neither defines a tracker or Git host.
 
 **Toolchain.** Install Git and Python 3.11+ or build the [worker image](Dockerfile) from an approved Python base image that also provides Git. Pin the registry digest in `PYTHON_IMAGE`. Build from the foundation root with `docker build -f infrastructure/Dockerfile --build-arg PYTHON_IMAGE="$PYTHON_IMAGE" -t sef-worker:review .`. Record the base digest, builder, source commit and resulting image digest. The source archive packager uses Git blob bytes, sorted tree order, fixed timestamps and executable modes. Repeat packaging and compare the digest before publication.
 

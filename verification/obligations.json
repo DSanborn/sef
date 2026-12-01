@@ -1,6 +1,6 @@
 {
   "VC-ADAPTERS": [
-    "test_assets.Assets.test_workbench_contract",
+    "test_assets.Assets.test_external_report_contract",
     "test_assets.Assets.test_s3_round_trip_contract",
     "test_assets.Assets.test_promotion_preconditions"
   ],
@@ -18,13 +18,15 @@
     "test_core.Lifecycle.test_drift_upgrade_and_rollback",
     "test_core.Lifecycle.test_interrupted_migration",
     "test_core.Lifecycle.test_manifest_contract_and_endpoint",
-    "test_core.Lifecycle.test_symlink_boundary"
+    "test_core.Lifecycle.test_symlink_boundary",
+    "test_core.Lifecycle.test_existing_release_upgrade"
   ],
   "VC-RELEASE": [
     "test_assets.Assets.test_license_inventory",
     "test_assets.Assets.test_secret_detection",
     "test_assets.Assets.test_package_reproducibility_and_exclusions",
-    "test_assets.Assets.test_docs_freshness_and_conflicts"
+    "test_assets.Assets.test_docs_freshness_and_conflicts",
+    "test_assets.Assets.test_project_input_provenance"
   ],
   "VC-TRACE": [
     "test_core.Trace.test_forward_reverse_and_impact",

@@ -2,8 +2,8 @@
   {
     "path": "docs/adoption.md",
     "sources": {
-      "schemas/manifest.json": "0d505e90cae16c44ca5375688462de040a955c7a40f585b5db8f7aee52860865",
-      "sef_core/lifecycle.py": "f03faed1f9b18bf32feb5bd8b6282af32dffc08dd4962b1901fecf5775a68c4c"
+      "schemas/manifest.json": "7d097613672676f5de701995a6494a9ea09926b9331f4274df8729c621c27485",
+      "sef_core/lifecycle.py": "b1286a39d0aac6f924b0ba1fe84ea7bd53e2f06e53cd9a0bb75ae9f3376d3462"
     },
     "topic": "Adoption and migration"
   },
@@ -25,9 +25,10 @@
     "topic": "Project management"
   },
   {
-    "path": "integrations/workbench/README.md",
+    "path": "integrations/external_reports/README.md",
     "sources": {
-      "integrations/workbench/inspect_report.py": "44c19cc077a40c79a944ea053add63fba674e96830eba295d3ebf84fa66736c3"
+      "integrations/external_reports/example.json": "6ff52db0d9f6e0e0a72140112b9ddd5f6b7df5686adf8ef66d70e164128ba15b",
+      "integrations/external_reports/inspect_report.py": "991bb91d22373805d08ae84457c8d6fd9d3f09cb0b322af5a5f7ff837209f450"
     },
     "topic": "Provider interoperability"
   },
@@ -70,9 +71,9 @@
     "topic": "Security"
   },
   {
-    "path": "provenance/assessment.md",
+    "path": "provenance/README.md",
     "sources": {
-      "provenance/source-assessment.json": "e88917aec6450fe5d7d673108a687cf40f8d9bc676456a2df2e011f349a6dc43"
+      "tools/verify_origin.py": "221b8d8344994dd2accc057abd2acd74a11283c2b95a1ec415055cd90b1722db"
     },
     "topic": "Source provenance"
   },

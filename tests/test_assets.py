@@ -88,30 +88,18 @@ class Assets(unittest.TestCase):
         (self.root / "governance/documents.json").write_text(json.dumps([policy, policy]))
         self.assertEqual(len(check(self.root)), 4)
 
-    def test_workbench_contract(self):
-        run, scenario = (
-            "00000000-0000-4000-8000-000000000001",
-            "00000000-0000-4000-8000-000000000002",
-        )
-        report = {
-            "id": run,
-            "scenario_id": scenario,
-            "revision": 3,
-            "state": "passed",
-            "execution_verdict": "passed",
-            "started": 1,
-            "ended": 2,
-            "cleanup_status": "Pending",
-            "results": [{"step": 1, "operation": "observe", "status": "passed"}],
-        }
+    def test_external_report_contract(self):
+        directory = HOME / "integrations/external_reports"
+        report = json.loads((directory / "example.json").read_bytes())
+        run, scenario = report["id"], report["scenario_id"]
         path = self.root / "report.json"
 
-        def inspect(strict=True, revision=3):
+        def inspect(strict=True, revision=2):
             path.write_text(json.dumps(report))
             return subprocess.run(
                 [
                     sys.executable,
-                    str(HOME / "integrations/workbench/inspect_report.py"),
+                    str(directory / "inspect_report.py"),
                     str(path),
                     "--run",
                     run,
@@ -125,9 +113,11 @@ class Assets(unittest.TestCase):
                 timeout=5,
             )
 
+        self.assertEqual(inspect().returncode, 0)
+        report["cleanup_status"] = "pending"
         self.assertEqual(inspect(False).returncode, 0)
         self.assertEqual(inspect().returncode, 1)
-        report["cleanup_status"] = "Released owned readers and observation leases."
+        report["cleanup_status"] = "complete"
         self.assertEqual(inspect().returncode, 0)
         report["results"][0]["status"] = "skipped"
         self.assertEqual(inspect().returncode, 1)
@@ -135,6 +125,56 @@ class Assets(unittest.TestCase):
         report["execution_verdict"] = "failed"
         self.assertEqual(inspect().returncode, 1)
         self.assertNotEqual(inspect(False, 4).returncode, 0)
+        report["id"] = "different-run"
+        self.assertNotEqual(inspect(False).returncode, 0)
+
+    def test_project_input_provenance(self):
+        repo = self.root / "sample"
+        repo.mkdir()
+
+        def git(*args):
+            return subprocess.check_output(
+                [
+                    "git",
+                    "-c",
+                    "user.name=Fixture",
+                    "-c",
+                    "user.email=fixture@example.invalid",
+                    *args,
+                ],
+                cwd=repo,
+                stderr=subprocess.STDOUT,
+            )
+
+        def tool(*args):
+            return subprocess.run(
+                [sys.executable, str(HOME / "tools/verify_origin.py"), str(repo), *args],
+                capture_output=True,
+                timeout=5,
+            )
+
+        git("init", "-b", "main")
+        source = repo / "prompt.txt"
+        source.write_text("Return one category.")
+        git("add", "prompt.txt")
+        git("commit", "-m", "Evaluation inputs")
+        result = tool("--record", "prompt.txt")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        record = json.loads(result.stdout)
+        self.assertEqual(
+            record["files"], {"prompt.txt": hashlib.sha256(source.read_bytes()).hexdigest()}
+        )
+        source.write_text("Return two categories.")
+        git("commit", "-am", "New evaluation")
+        manifest = self.root / "inputs.json"
+        manifest.write_bytes(result.stdout)
+        replay = tool("--manifest", str(manifest))
+        self.assertEqual(replay.returncode, 0, replay.stderr)
+        self.assertEqual(json.loads(replay.stdout)["revision"], record["revision"])
+        record["files"]["prompt.txt"] = "0" * 64
+        manifest.write_text(json.dumps(record))
+        self.assertNotEqual(tool("--manifest", str(manifest)).returncode, 0)
+        self.assertNotEqual(tool("--record", "missing.txt").returncode, 0)
 
     def test_promotion_preconditions(self):
         from infrastructure.promotion import plan

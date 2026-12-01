@@ -98,7 +98,9 @@ def demo():
         policy.write_text("Local edit to preserve")
         summary["drift"] = run("doctor", expected=1)["drift"]
         run("rollback", expected=2)
-        policy.write_bytes((ROOT / "templates/baselines/1.0.0/policy.md").read_bytes())
+        policy.write_bytes(
+            (ROOT / "templates/baselines" / summary["upgrade"] / "policy.md").read_bytes()
+        )
         summary["rollback"] = run("rollback")["to"]
         summary["retention"] = len(list((project / ".sef/state/receipts").glob("*.json")))
     return summary

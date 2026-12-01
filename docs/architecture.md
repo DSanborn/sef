@@ -1,6 +1,6 @@
 # Architecture and ownership
 
-SEF 1.0 is a POSIX file-based CLI. Python's standard library covers process groups, hashing, file transactions, Git invocation and the HTTPS client. This keeps the offline baseline transferable. Multi-host scheduling, component registries and application telemetry remain adapter concerns.
+SEF is a POSIX file-based CLI. Python's standard library covers process groups, hashing, file transactions, Git invocation and the HTTPS client. This keeps the offline baseline transferable. Multi-host scheduling, component registries and application telemetry remain adapter concerns.
 
 | Boundary | Inputs | Outputs and authority |
 |---|---|---|
@@ -30,4 +30,4 @@ Reading and validating project configuration is separate from running its comman
 
 ## ADR-004 · Preserve independent project management
 
-Git owns product scope, YouTrack owns work states and assignees, and execution records own measured results. Status changes produce append-only SEF issue notes, which allow manual prose to evolve concurrently. The tracker transport preserves installation path prefixes and refuses redirects. An operator configures administrative credentials separately from the routine issue writer.
+The versioned catalog owns product scope, and execution records own measured results. Teams using the optional YouTrack adapter keep assignments and workflow state in their tracker. Verification updates append issue notes so people can edit the description independently. The tracker transport preserves installation path prefixes and refuses redirects. An operator configures administrative credentials separately from the routine issue writer.

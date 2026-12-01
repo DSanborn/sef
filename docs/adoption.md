@@ -11,15 +11,17 @@ Keep an unpacked SEF release in a tools directory, or pin the foundation reposit
 5. Commit project configuration, product files and tests. Then run `sef verify --run`, `sef gates`, `sef report --format markdown` and inspect the retained logs. Submit the exact commit and receipts for review. A missing approved criterion, drifted policy or failed gate requires a fresh review. Runtime state and logs live below the ignored `.sef/state/`.
 6. Compare any existing repository instructions with [the agent templates](../templates/agents). Copy selected guidance into the owning files by review. Introduce CI through the project's existing pipeline entry point.
 
-**AVA.** Begin with one observable user action on a named AVA build. If the selected feature uses Unreal, bind the Unreal profile wrappers to the product's actual editor/build tools and licensed worker. Add model, GPU or distributed profiles only for components that use them. No AVA checkout or product behavior was assumed for the example.
+## First criterion for an AI project
 
-**My Little ATAK Helpers.** Keep its existing requirement IDs, tracker ownership and test runner authoritative. Pilot a read-only export of one reviewed criterion and its case. Reference a versioned Workbench run report and independently bind the observed subject revision. Reconcile the duplicate namespace before authorizing any SEF tracker write. The foundation extraction itself requires no changes to the source project.
+Choose an observable outcome. For a document classifier, one criterion might be “given the billing fixture, return valid JSON with category `billing`.” Put the fixture, prompt, expected result and checker under version control. List their paths in the case inputs. Record the model revision and evaluation settings with the run.
+
+A local fixture lets you exercise the checker before paying for a model call. Feed it an incorrect category and confirm that it fails, then restore the expected result. Run the same check on real model output before crediting the model. If your team already has an evaluation runner, the [external report example](../integrations/external_reports/README.md) shows how to carry its run identity, verdict and observations into a case.
 
 ## Controlled baseline change
 
 A consumer manifest identifies SEF version, compatible schema major, minimum Python, adopted profiles, enabled capabilities, integrations, command overrides, exceptions and vendor-owned file hashes. The issue tracker, assessment and verification capabilities can be enabled separately. `general` is the base profile.
 
-Version 1.0 includes a migration from the supplied 0.9 compatibility fixture. Only `.sef/policy.md` and the baseline fields in the manifest change. The catalog, project tests and overrides have separate ownership. `sef doctor` reports local edits to the managed policy. Preserve the edit on a branch and reconcile it before upgrading.
+Version 1.1 can upgrade a 1.0 baseline or the supplied 0.9 compatibility fixture. Only `.sef/policy.md` and the baseline fields in the manifest change. The catalog, project tests and overrides have separate ownership. `sef doctor` reports local edits to the managed policy. Preserve the edit on a branch and reconcile it before upgrading.
 
 ```sh
 sef upgrade --dry-run
@@ -29,4 +31,4 @@ sef rollback --dry-run
 sef rollback
 ```
 
-The project lock serializes changes. A pending journal records both configurations before the first replacement. After an interrupted upgrade, run `sef rollback --dry-run` to inspect recovery. Restoring the saved version checks both files against the known old and new values. If the manifest or policy has since changed, recover on a separate branch by three-way review. Retain the last upgrade checkpoint until its supported rollback window closes. Newly installed 1.0 projects have no prior upgrade checkpoint.
+The project lock serializes changes. A pending journal records both configurations before the first replacement. After an interrupted upgrade, run `sef rollback --dry-run` to inspect recovery. Restoring the saved version checks both files against the known old and new values. If the manifest or policy has since changed, recover on a separate branch by three-way review. Retain the last upgrade checkpoint until its supported rollback window closes. Newly initialized projects have no prior upgrade checkpoint.

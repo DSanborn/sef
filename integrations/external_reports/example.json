@@ -1,0 +1,20 @@
+{
+  "id": "eval-017",
+  "scenario_id": "answer-format",
+  "revision": 2,
+  "state": "passed",
+  "execution_verdict": "passed",
+  "started": 100,
+  "ended": 102,
+  "cleanup_status": "complete",
+  "results": [
+    {
+      "step": 1,
+      "operation": "validate-response-format",
+      "operation_version": 1,
+      "evidence_level": "fixture",
+      "status": "passed"
+    }
+  ],
+  "artifacts": []
+}
